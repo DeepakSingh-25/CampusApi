@@ -2,7 +2,7 @@
   "mcpServers": {
     "cwm-roslyn-navigator": {
       "command": "cwm-roslyn-navigator",
-      "args": ["--solution", "Gst.slnx"]
+      "args": ["--solution", "CampusTrack.slnx"]
     }
   }
 }

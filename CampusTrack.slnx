@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/Core/">
+    <Project Path="src/Core/CampusTrack.Application/CampusTrack.Application.csproj" />
+    <Project Path="src/Core/CampusTrack.Domain/CampusTrack.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="src/Infrastructure/CampusTrack.Persistence/CampusTrack.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/Presentation/">
+    <Project Path="src/Presentation/CampusTrack.Api/CampusTrack.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CampusTrack.Api.Tests/CampusTrack.Api.Tests.csproj" />
+  </Folder>
+</Solution>

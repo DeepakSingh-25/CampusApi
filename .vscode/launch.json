@@ -2,13 +2,13 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Gst.Api (F5)",
+      "name": "CampusTrack.Api (F5)",
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "build",
-      "program": "${workspaceFolder}/src/Presentation/Gst.Api/bin/Debug/net10.0/Gst.Api.dll",
+      "program": "${workspaceFolder}/src/Presentation/CampusTrack.Api/bin/Debug/net10.0/CampusTrack.Api.dll",
       "args": [],
-      "cwd": "${workspaceFolder}/src/Presentation/Gst.Api",
+      "cwd": "${workspaceFolder}/src/Presentation/CampusTrack.Api",
       "stopAtEntry": false,
       "serverReadyAction": {
         "action": "openExternally",

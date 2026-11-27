@@ -7,7 +7,7 @@
       "type": "process",
       "args": [
         "build",
-        "${workspaceFolder}/Gst.slnx",
+        "${workspaceFolder}/CampusTrack.slnx",
         "/property:GenerateFullPaths=true",
         "/consoleloggerparameters:NoSummary"
       ],
@@ -22,7 +22,7 @@
         "watch",
         "run",
         "--project",
-        "${workspaceFolder}/src/Presentation/Gst.Api/Gst.Api.csproj"
+        "${workspaceFolder}/src/Presentation/CampusTrack.Api/CampusTrack.Api.csproj"
       ],
       "problemMatcher": "$msCompile"
     }

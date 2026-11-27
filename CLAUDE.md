@@ -1,18 +1,18 @@
-# Gst API — project guide
+# CampusTrack API — project guide
 
 .NET 10 Web API, Clean Architecture + MediatR (CQRS) + Repository + Unit of Work.
 EF Core 10 on SQL Server (write), Dapper (fast read), JWT auth, Serilog, FluentValidation.
-DB: shared SQL Server `192.168.120.17`, database `Gst`, SQL login `developer` (password set by the owner, never committed).
-Solution: `Gst.slnx`. Frontend: `../Web` (Angular, camelCase JSON — keep ASP.NET default).
+DB: shared SQL Server `192.168.120.17`, database `CampusTrack`, SQL login `developer` (password set by the owner, never committed).
+Solution: `CampusTrack.slnx`. Frontend: `../campusweb` (Angular, camelCase JSON — keep ASP.NET default).
 
 ## Layers (dependency direction: Api → Persistence → Application → Domain)
 
 | Project | Holds |
 |---|---|
-| `src/Core/Gst.Domain` | `Entities/` (inherit `BaseEntity`), `Common/` (`ApiResponse<T>`, `DataGrid`), `Constants/` (`Roles`, `Policies`, `AppClaims`), `Configurations/`, `Enums/`. No packages. |
-| `src/Core/Gst.Application` | `Features/<Name>/` — Command/Query + Validator + Handler in one file, DTOs. `Interfaces/` (ports: `IRepository<T>`, `IUnitOfWork`, services). `Behaviors/` (Logging → Validation → Caching). No EF Core here. |
-| `src/Infrastructure/Gst.Persistence` | `Context/` (`ApplicationDbContext` = `IUnitOfWork`, audit + soft-delete filter), `Configurations/` (`IEntityTypeConfiguration<T>`), `Repository/`, `Service/` (BCrypt, JWT, CurrentUser). |
-| `src/Presentation/Gst.Api` | `Controllers/` (inherit `BaseController`), `Middleware/` (global exception → `ApiResponse`), `Extensions/` (JWT, policies, CORS, Swagger). |
+| `src/Core/CampusTrack.Domain` | `Entities/` (inherit `BaseEntity`), `Common/` (`ApiResponse<T>`, `DataGrid`), `Constants/` (`Roles`, `Policies`, `AppClaims`), `Configurations/`, `Enums/`. No packages. |
+| `src/Core/CampusTrack.Application` | `Features/<Name>/` — Command/Query + Validator + Handler in one file, DTOs. `Interfaces/` (ports: `IRepository<T>`, `IUnitOfWork`, services). `Behaviors/` (Logging → Validation → Caching). No EF Core here. |
+| `src/Infrastructure/CampusTrack.Persistence` | `Context/` (`ApplicationDbContext` = `IUnitOfWork`, audit + soft-delete filter), `Configurations/` (`IEntityTypeConfiguration<T>`), `Repository/`, `Service/` (BCrypt, JWT, CurrentUser). |
+| `src/Presentation/CampusTrack.Api` | `Controllers/` (inherit `BaseController`), `Middleware/` (global exception → `ApiResponse`), `Extensions/` (JWT, policies, CORS, Swagger). |
 
 ## Request flow
 
@@ -25,15 +25,15 @@ Errors anywhere → ExceptionHandlingMiddleware → ApiResponse (400 validation 
 
 ## Golden path for a new feature (copy `Features/Auth`)
 
-1. Entity → `Gst.Domain/Entities/<Name>.cs : BaseEntity`.
-2. Table config → `Gst.Persistence/Configurations/<Name>Configuration.cs`; add `DbSet` to `ApplicationDbContext`.
-3. Port → `Gst.Application/Interfaces/IRepository/I<Name>Repository.cs : IRepository<Name>` (only extra methods).
-4. Adapter → `Gst.Persistence/Repository/<Name>Repository.cs : Repository<Name>`; register in `PersistenceServiceRegistration.cs`.
-5. Use case → `Gst.Application/Features/<Name>/<Verb><Name>Command.cs` (record + `AbstractValidator` + handler) and DTOs. Return `ApiResponse<TDto>` — never an entity.
-6. Endpoint → `Gst.Api/Controllers/<Name>Controller.cs : BaseController`, one `Mediator.Send(..., cancellationToken)` per action, `ReturnResult(...)`.
-7. Migration → `dotnet ef migrations add <Name> -p src/Infrastructure/Gst.Persistence -s src/Presentation/Gst.Api -o Migrations`, then
+1. Entity → `CampusTrack.Domain/Entities/<Name>.cs : BaseEntity`.
+2. Table config → `CampusTrack.Persistence/Configurations/<Name>Configuration.cs`; add `DbSet` to `ApplicationDbContext`.
+3. Port → `CampusTrack.Application/Interfaces/IRepository/I<Name>Repository.cs : IRepository<Name>` (only extra methods).
+4. Adapter → `CampusTrack.Persistence/Repository/<Name>Repository.cs : Repository<Name>`; register in `PersistenceServiceRegistration.cs`.
+5. Use case → `CampusTrack.Application/Features/<Name>/<Verb><Name>Command.cs` (record + `AbstractValidator` + handler) and DTOs. Return `ApiResponse<TDto>` — never an entity.
+6. Endpoint → `CampusTrack.Api/Controllers/<Name>Controller.cs : BaseController`, one `Mediator.Send(..., cancellationToken)` per action, `ReturnResult(...)`.
+7. Migration → `dotnet ef migrations add <Name> -p src/Infrastructure/CampusTrack.Persistence -s src/Presentation/CampusTrack.Api -o Migrations`, then
    `dotnet ef migrations script --idempotent ... -o dbscript/NNN_<Name>.sql`. Never run `database update` against the shared server — hand the `.sql` to the owner.
-8. `dotnet build Gst.slnx` — 0 errors.
+8. `dotnet build CampusTrack.slnx` — 0 errors.
 
 ## Rules
 
@@ -46,7 +46,7 @@ Errors anywhere → ExceptionHandlingMiddleware → ApiResponse (400 validation 
 
 ## Databases — Claude never writes to one
 
-`DefaultConnection` points at the **shared SQL Server 192.168.120.17** (`Gst`). There is no
+`DefaultConnection` points at the **shared SQL Server 192.168.120.17** (`CampusTrack`). There is no
 design-time factory, so `dotnet ef database update` would migrate that shared DB.
 `.claude/hooks-ps/db-write-guard.ps1` denies DB writes for the main session and every agent.
 Hand back a reviewed idempotent `dbscript/NNN_<Name>.sql` plus the exact command; the owner runs it.
@@ -67,7 +67,7 @@ Hand back a reviewed idempotent `dbscript/NNN_<Name>.sql` plus the exact command
 ## Run
 
 ```bash
-dotnet build Gst.slnx
-dotnet run --project src/Presentation/Gst.Api --launch-profile https   # https://localhost:7100/swagger
+dotnet build CampusTrack.slnx
+dotnet run --project src/Presentation/CampusTrack.Api --launch-profile https   # https://localhost:7100/swagger
 ```
-VS Code: open `D:\Gst\Api`, press F5.
+VS Code: open `C:\DeepakWorking\campus\campusApi`, press F5.
